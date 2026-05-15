@@ -5,7 +5,7 @@ TARGET   = matrix
 ASM      = nasm
 ASMFLAGS = -f elf64
 LD       = ld
-LDFLAGS  = 
+LDFLAGS  =
 
 # --- Build Rules ---
 all: $(TARGET)
@@ -15,8 +15,8 @@ $(TARGET): $(TARGET).o
 	$(LD) $(LDFLAGS) $(TARGET).o -o $(TARGET)
 
 # Compile the raw assembly source code into a 64-bit ELF object file
-$(TARGET).o: $(TARGET).asm
-	$(ASM) $(ASMFLAGS) $(TARGET).asm -o $(TARGET).o
+$(TARGET).o: $(TARGET).nasm
+	$(ASM) $(ASMFLAGS) $(TARGET).nasm -o $(TARGET).o
 
 # --- Utility Commands ---
 # Run the application immediately after compiling it
